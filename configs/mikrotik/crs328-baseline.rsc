@@ -3,6 +3,8 @@
 # Apply only after reset with no-defaults=yes.
 # Passwords, keys and device identifiers are intentionally excluded.
 
+:delay 10s
+
 /interface bridge
 add frame-types=admit-only-vlan-tagged name=bridge-main protocol-mode=rstp vlan-filtering=no
 
@@ -127,10 +129,10 @@ add action=masquerade chain=srcnat comment="NAT internal networks to WAN" out-in
 set telnet disabled=yes
 set ftp disabled=yes
 set www disabled=yes
-set ssh address=192.168.10.0/24 disabled=no
+set ssh available-from=192.168.10.0/24 disabled=no
 set www-ssl disabled=yes
 set api disabled=yes
-set winbox address=192.168.10.0/24 disabled=no
+set winbox available-from=192.168.10.0/24 disabled=no
 set api-ssl disabled=yes
 
 /ip ssh

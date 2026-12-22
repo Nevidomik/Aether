@@ -84,15 +84,24 @@ SFP+ порти не використовуються в базовій конф
 - зберегти актуальний binary backup поза Git;
 - забезпечити локальний або консольний доступ;
 - підключити адміністративний комп'ютер до `ether3`, `ether4`, `ether7` або `ether8`;
-- завантажити `crs328-baseline.rsc` у файлове сховище MikroTik.
+- завантажити `crs328-baseline.rsc` як `flash/crs328-baseline.rsc`, якщо у файловому сховищі пристрою наявний каталог `flash`;
+- перевірити синтаксис файла без застосування змін.
+
+```routeros
+/import file-name=flash/crs328-baseline.rsc verbose=yes dry-run
+```
+
+Очікуваний результат — `No syntax errors found in the import file`.
 
 Команда нижче видаляє поточну конфігурацію пристрою. Її слід виконувати лише під час погодженого вікна обслуговування.
 
 ```routeros
-/system reset-configuration no-defaults=yes skip-backup=yes run-after-reset=crs328-baseline.rsc
+/system reset-configuration no-defaults=yes keep-users=yes skip-backup=yes run-after-reset=flash/crs328-baseline.rsc
 ```
 
-Після перезавантаження MikroTik доступний за адресою `192.168.10.1` через Management-порти. Пароль адміністратора встановлюється інтерактивно й не зберігається в репозиторії.
+Параметр `keep-users=yes` зберігає наявних користувачів і паролі, оскільки baseline навмисно не містить секції `/user`. Після перезавантаження MikroTik доступний за адресою `192.168.10.1` через Management-порти.
+
+Якщо пароль адміністратора ще не встановлений, він задається інтерактивно й не зберігається в репозиторії.
 
 ```routeros
 /password
