@@ -1,126 +1,164 @@
-# 2026-09-11 01:56:31 by RouterOS 7.24.2
-# software id = 0JUG-TNFT
-#
-# model = CRS328-24P-4S+
-# serial number = A1A10A78FCB6
+# Full baseline for MikroTik CRS328-24P-4S+
+# Target: RouterOS 7.24.2
+# Apply only after reset with no-defaults=yes.
+# Passwords, keys and device identifiers are intentionally excluded.
+
 /interface bridge
-add admin-mac=74:4D:28:34:D3:10 auto-mac=no comment=defconf name=BridgeMain
+add frame-types=admit-only-vlan-tagged name=bridge-main protocol-mode=rstp vlan-filtering=no
+
 /interface vlan
-add interface=BridgeMain name=VlanCTF vlan-id=30
-add interface=BridgeMain name=VlanEdu vlan-id=20
-add interface=BridgeMain name=VlanMng vlan-id=10
+add interface=bridge-main name=vlan10-management vlan-id=10
+add interface=bridge-main name=vlan20-education vlan-id=20
+add interface=bridge-main name=vlan30-ctf vlan-id=30
+add interface=bridge-main name=vlan40-dmz vlan-id=40
+add interface=bridge-main name=vlan50-av vlan-id=50
+
 /interface list
-add name=lan
-/ip pool
-add name=PoolMng ranges=10.0.10.10-10.0.10.100
-add name=PoolEdu ranges=10.0.20.10-10.0.20.100
-add name=PoolCTF ranges=10.0.30.10-10.0.30.100
-add name=PoolLAN ranges=192.168.100.50-192.168.100.99
-/ip dhcp-server
-add address-pool=PoolMng interface=VlanMng name=DHCPMng
-add address-pool=PoolEdu interface=VlanEdu name=DHCPEdu
-add address-pool=PoolCTF interface=VlanCTF name=DHCPCTF
-add address-pool=PoolLAN interface=BridgeMain lease-time=1w name=DHCPLAN
+add name=WAN
+add name=INTERNAL
+add name=MANAGEMENT
+add name=MGMT_PORTS
+
 /interface bridge port
-add bridge=BridgeMain comment=defconf interface=ether3
-add bridge=BridgeMain comment=defconf interface=ether4
-add bridge=BridgeMain comment=defconf interface=ether5
-add bridge=BridgeMain comment=defconf interface=ether6
-add bridge=BridgeMain comment=defconf interface=ether7
-add bridge=BridgeMain comment=defconf interface=ether8
-add bridge=BridgeMain comment=defconf interface=ether9
-add bridge=BridgeMain comment=defconf interface=ether10
-add bridge=BridgeMain comment=defconf interface=ether11
-add bridge=BridgeMain comment=defconf interface=ether12
-add bridge=BridgeMain comment=defconf interface=ether13
-add bridge=BridgeMain comment=defconf interface=ether14
-add bridge=BridgeMain comment=defconf interface=ether15
-add bridge=BridgeMain comment=defconf interface=ether16
-add bridge=BridgeMain comment=defconf interface=ether17
-add bridge=BridgeMain comment=defconf interface=ether18
-add bridge=BridgeMain comment=defconf interface=ether19
-add bridge=BridgeMain comment=defconf interface=ether20
-add bridge=BridgeMain comment=defconf interface=ether21
-add bridge=BridgeMain comment=defconf interface=ether22
-add bridge=BridgeMain comment=defconf interface=ether23
-add bridge=BridgeMain comment=defconf interface=ether24
-/ip neighbor discovery-settings
-set discover-interface-list=lan
+add bridge=bridge-main comment="Proxmox tagged trunk" frame-types=admit-only-vlan-tagged ingress-filtering=yes interface=ether2
+add bridge=bridge-main comment="Management access" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether3 pvid=10
+add bridge=bridge-main comment="Proxmox management" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether4 pvid=10
+add bridge=bridge-main comment="TV 1" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether5 pvid=50
+add bridge=bridge-main comment="TV 2" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether6 pvid=50
+add bridge=bridge-main comment="Teacher management 1" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether7 pvid=10
+add bridge=bridge-main comment="Teacher management 2" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether8 pvid=10
+add bridge=bridge-main comment="Switchable Education or CTF" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether9 pvid=20
+add bridge=bridge-main comment="Switchable Education or CTF" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether10 pvid=20
+add bridge=bridge-main comment="Switchable Education or CTF" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether11 pvid=20
+add bridge=bridge-main comment="Switchable Education or CTF" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether12 pvid=20
+add bridge=bridge-main comment="Switchable Education or CTF" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether13 pvid=20
+add bridge=bridge-main comment="Switchable Education or CTF" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether14 pvid=20
+add bridge=bridge-main comment="Switchable Education or CTF" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether15 pvid=20
+add bridge=bridge-main comment="Switchable Education or CTF" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether16 pvid=20
+add bridge=bridge-main comment="Switchable Education or CTF" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether17 pvid=20
+add bridge=bridge-main comment="Switchable Education or CTF" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether18 pvid=20
+add bridge=bridge-main comment="Switchable Education or CTF" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether19 pvid=20
+add bridge=bridge-main comment="Switchable Education or CTF" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether20 pvid=20
+add bridge=bridge-main comment="Permanent Education" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether21 pvid=20
+add bridge=bridge-main comment="Permanent Education" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether22 pvid=20
+add bridge=bridge-main comment="Permanent Education" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether23 pvid=20
+add bridge=bridge-main comment="Permanent Education" frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes interface=ether24 pvid=20
+
+/interface bridge vlan
+add bridge=bridge-main tagged=bridge-main vlan-ids=10
+add bridge=bridge-main tagged=bridge-main,ether2 vlan-ids=20
+add bridge=bridge-main tagged=bridge-main,ether2 vlan-ids=30
+add bridge=bridge-main tagged=bridge-main,ether2 vlan-ids=40
+add bridge=bridge-main tagged=bridge-main vlan-ids=50
+
 /interface list member
-add interface=BridgeMain list=lan
+add interface=ether1 list=WAN
+add interface=vlan10-management list=INTERNAL
+add interface=vlan20-education list=INTERNAL
+add interface=vlan30-ctf list=INTERNAL
+add interface=vlan40-dmz list=INTERNAL
+add interface=vlan50-av list=INTERNAL
+add interface=vlan10-management list=MANAGEMENT
+add interface=ether3 list=MGMT_PORTS
+add interface=ether4 list=MGMT_PORTS
+add interface=ether7 list=MGMT_PORTS
+add interface=ether8 list=MGMT_PORTS
+
 /ip address
-add address=192.168.100.1/24 comment=defconf interface=BridgeMain network=\
-    192.168.100.0
-add address=192.168.0.2/24 interface=ether1 network=192.168.0.0
-add address=10.0.10.1/24 interface=VlanMng network=10.0.10.0
-add address=10.0.20.1/24 interface=VlanEdu network=10.0.20.0
-add address=10.0.30.1/24 interface=VlanCTF network=10.0.30.0
-/ip dhcp-client
-add interface=ether1 name=client1 use-peer-dns=no use-peer-ntp=no
+add address=192.168.10.1/24 interface=vlan10-management
+add address=192.168.20.1/24 interface=vlan20-education
+add address=192.168.30.1/24 interface=vlan30-ctf
+add address=192.168.40.1/24 interface=vlan40-dmz
+add address=192.168.50.1/24 interface=vlan50-av
+
+/ip pool
+add name=pool-management ranges=192.168.10.100-192.168.10.199
+add name=pool-education ranges=192.168.20.100-192.168.20.250
+add name=pool-ctf ranges=192.168.30.100-192.168.30.250
+add name=pool-av ranges=192.168.50.100-192.168.50.199
+
+/ip dhcp-server
+add address-pool=pool-management authoritative=yes disabled=no interface=vlan10-management lease-time=1w name=dhcp-management
+add address-pool=pool-education authoritative=yes disabled=no interface=vlan20-education lease-time=1d name=dhcp-education
+add address-pool=pool-ctf authoritative=yes disabled=no interface=vlan30-ctf lease-time=8h name=dhcp-ctf
+add address-pool=pool-av authoritative=yes disabled=no interface=vlan50-av lease-time=1w name=dhcp-av
+
 /ip dhcp-server network
-add address=10.0.10.0/24 dns-server=8.8.8.8 gateway=10.0.10.1
-add address=10.0.20.0/24 dns-server=8.8.8.8 gateway=10.0.20.1
-add address=10.0.30.0/24 dns-server=8.8.8.8 gateway=10.0.30.1
-add address=192.168.100.0/24 dns-server=1.1.1.1 gateway=192.168.100.1
+add address=192.168.10.0/24 dns-server=192.168.10.1 gateway=192.168.10.1
+add address=192.168.20.0/24 dns-server=192.168.20.1 gateway=192.168.20.1
+add address=192.168.30.0/24 dns-server=192.168.30.1 gateway=192.168.30.1
+add address=192.168.50.0/24 dns-server=192.168.50.1 gateway=192.168.50.1
+
+/ip dhcp-client
+add add-default-route=yes default-route-distance=1 disabled=no interface=ether1 use-peer-dns=no use-peer-ntp=no
+
 /ip dns
-set allow-remote-requests=yes servers=8.8.8.8,1.1.1.1
-/ip dns static
-add address=192.168.100.100 name=pve.navis.pp.ua type=A
-add address=192.168.100.10 name=ctf.navis.pp.ua type=A
+set allow-remote-requests=yes servers=1.1.1.1,8.8.8.8
+
 /ip firewall address-list
-add address=192.168.100.0/24 list=fal
-add address=192.168.100.99 comment="Admin Windows" list=MgmtHosts
-add address=192.168.100.100 comment=Proxmox list=MgmtHosts
+add address=192.168.40.10 comment="Dashboard or reverse proxy" list=DASHBOARD
+
 /ip firewall filter
-add action=accept chain=input comment="Allow management from trusted hosts" \
-    dst-port=22,8291 in-interface=BridgeMain protocol=tcp src-address-list=\
-    MgmtHosts
-add action=reject chain=input connection-state=new dst-port=8291 protocol=tcp \
-    reject-with=tcp-reset src-address-list=!fal
-add action=accept chain=input comment="Allow established/related input" \
-    connection-state=established,related
-add action=drop chain=input comment="Drop invalid input" connection-state=\
-    invalid
-add action=accept chain=input comment="Allow admin from Management" \
-    src-address=10.0.10.0/24
-add action=accept chain=input comment="Allow ICMP from LAN" in-interface=\
-    BridgeMain protocol=icmp src-address=192.168.100.0/24
-add action=accept chain=input comment="Allow DNS UDP from Proxmox" \
-    dst-address=192.168.100.1 dst-port=53 protocol=udp src-address=\
-    192.168.100.100
-add action=accept chain=input comment="Allow DNS TCP from Proxmox" \
-    dst-address=192.168.100.1 dst-port=53 protocol=tcp src-address=\
-    192.168.100.100
-add action=drop chain=input comment="Default DROP input"
-add action=accept chain=forward comment="Allow established/related forward" \
-    connection-state=established,related
-add action=drop chain=forward comment="Drop invalid forward" \
-    connection-state=invalid
-add action=accept chain=forward comment=\
-    "Allow Internet access for all segments" out-interface=ether1
-add action=accept chain=forward comment="Allow Management to Education" \
-    in-interface=VlanMng out-interface=VlanEdu
-add action=accept chain=forward comment="Allow Management to CTF" \
-    in-interface=VlanMng out-interface=VlanCTF
-add action=accept chain=forward comment="Allow Management to LAN" \
-    in-interface=VlanMng out-interface=BridgeMain
-add action=drop chain=forward comment="Default DROP forward"
+add action=accept chain=input comment="Accept established and related" connection-state=established,related
+add action=drop chain=input comment="Drop invalid" connection-state=invalid
+add action=accept chain=input comment="Allow WAN DHCP replies" dst-port=68 in-interface-list=WAN protocol=udp src-port=67
+add action=accept chain=input comment="Allow DHCP from internal VLANs" dst-port=67 in-interface-list=INTERNAL protocol=udp src-port=68
+add action=accept chain=input comment="Allow DNS UDP from internal VLANs" dst-port=53 in-interface-list=INTERNAL protocol=udp
+add action=accept chain=input comment="Allow DNS TCP from internal VLANs" dst-port=53 in-interface-list=INTERNAL protocol=tcp
+add action=accept chain=input comment="Allow ICMP from internal VLANs" in-interface-list=INTERNAL protocol=icmp
+add action=accept chain=input comment="Allow router management from VLAN 10" in-interface-list=MANAGEMENT
+add action=drop chain=input comment="Drop all other traffic to router"
+add action=accept chain=forward comment="Accept established and related" connection-state=established,related
+add action=drop chain=forward comment="Drop invalid" connection-state=invalid
+add action=accept chain=forward comment="Allow Management to internal VLANs" in-interface=vlan10-management out-interface-list=INTERNAL
+add action=accept chain=forward comment="Allow Management to Internet" in-interface=vlan10-management out-interface-list=WAN
+add action=accept chain=forward comment="Allow Education to Internet" in-interface=vlan20-education out-interface-list=WAN
+add action=accept chain=forward comment="Allow CTF to Internet" in-interface=vlan30-ctf out-interface-list=WAN
+add action=accept chain=forward comment="Allow DMZ web updates" dst-port=80,443 in-interface=vlan40-dmz out-interface-list=WAN protocol=tcp
+add action=accept chain=forward comment="Allow DMZ NTP" dst-port=123 in-interface=vlan40-dmz out-interface-list=WAN protocol=udp
+add action=accept chain=forward comment="Allow AV to dashboard HTTPS" dst-address-list=DASHBOARD dst-port=443 in-interface=vlan50-av out-interface=vlan40-dmz protocol=tcp
+add action=accept chain=forward comment="Allow AV NTP" dst-port=123 in-interface=vlan50-av out-interface-list=WAN protocol=udp
+add action=drop chain=forward comment="Drop all other forwarded traffic"
+
 /ip firewall nat
-add action=src-nat chain=srcnat dst-address=192.168.0.1 out-interface=ether1 \
-    src-address=0.0.0.0 to-addresses=192.168.0.2
-add action=masquerade chain=srcnat comment=\
-    "Masquerade for all internal networks" out-interface=ether1
-/ip route
-add distance=1 dst-address=0.0.0.0/0 gateway=192.168.0.1
+add action=masquerade chain=srcnat comment="NAT internal networks to WAN" out-interface-list=WAN src-address=192.168.0.0/16
+
 /ip service
-set ftp disabled=yes
 set telnet disabled=yes
+set ftp disabled=yes
+set www disabled=yes
+set ssh address=192.168.10.0/24 disabled=no
+set www-ssl disabled=yes
 set api disabled=yes
+set winbox address=192.168.10.0/24 disabled=no
 set api-ssl disabled=yes
+
+/ip ssh
+set strong-crypto=yes
+
+/ip neighbor discovery-settings
+set discover-interface-list=MANAGEMENT
+
+/ipv6 settings
+set disable-ipv6=yes
+
 /system clock
-set time-zone-name=Europe/Kiev
+set time-zone-name=Europe/Kyiv
+
 /system identity
-set name="Welthauptstadt Germania"
+set name=151-CyberLab
+
+/system ntp client
+set enabled=yes mode=unicast
+
+/system ntp client servers
+add address=time.cloudflare.com
+add address=time.google.com
+
+/system script
+add name=mode-education policy=read,write,test source={:foreach port in={"ether9";"ether10";"ether11";"ether12";"ether13";"ether14";"ether15";"ether16";"ether17";"ether18";"ether19";"ether20"} do={/interface bridge port set [find where interface=$port] pvid=20; /interface ethernet disable [find where name=$port]}; :delay 2s; :foreach port in={"ether9";"ether10";"ether11";"ether12";"ether13";"ether14";"ether15";"ether16";"ether17";"ether18";"ether19";"ether20"} do={/interface ethernet enable [find where name=$port]}; :log info "Ports ether9-ether20 switched to Education VLAN 20"}
+add name=mode-ctf policy=read,write,test source={:foreach port in={"ether9";"ether10";"ether11";"ether12";"ether13";"ether14";"ether15";"ether16";"ether17";"ether18";"ether19";"ether20"} do={/interface bridge port set [find where interface=$port] pvid=30; /interface ethernet disable [find where name=$port]}; :delay 2s; :foreach port in={"ether9";"ether10";"ether11";"ether12";"ether13";"ether14";"ether15";"ether16";"ether17";"ether18";"ether19";"ether20"} do={/interface ethernet enable [find where name=$port]}; :log info "Ports ether9-ether20 switched to CTF VLAN 30"}
+
 /system note
 set note="__        __  _    ____  _   _ ___ _   _  ____ \
     \n \\ \\      / / / \\  |  _ \\| \\ | |_ _| \\ | |/ ___|\
@@ -139,9 +177,18 @@ set note="__        __  _    ____  _   _ ___ _   _  ____ \
     \n | |_) | | | |  \\| | |\
     \n |  _ <| |_| | |\\  |_|\
     \n |_| \\_\\\\___/|_| \\_(_)" show-at-cli-login=yes
+
 /tool bandwidth-server
 set enabled=no
+
 /tool mac-server
-set allowed-interface-list=lan
+set allowed-interface-list=none
+
 /tool mac-server mac-winbox
-set allowed-interface-list=lan
+set allowed-interface-list=MGMT_PORTS
+
+/tool mac-server ping
+set enabled=no
+
+/interface bridge
+set bridge-main vlan-filtering=yes

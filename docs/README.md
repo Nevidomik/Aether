@@ -17,6 +17,8 @@
   адресація, підключення, маршрутизація та віддалений доступ.
 - [Архітектура Git-гілок](git-workflow.md) — призначення `main`, `develop`,
   `feature/*`, `release/*` і `hotfix/*`, а також правила їх використання.
+- [Базова конфігурація MikroTik CRS328](mikrotik-baseline.md) — VLAN,
+  адресація, DHCP, firewall, режими Education/CTF і відновлення пристрою.
 
 ## Матеріали
 
