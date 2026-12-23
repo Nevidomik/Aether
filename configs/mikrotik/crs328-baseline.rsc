@@ -80,7 +80,7 @@ add name=pool-ctf ranges=192.168.30.100-192.168.30.250
 add name=pool-av ranges=192.168.50.100-192.168.50.199
 
 /ip dhcp-server
-add address-pool=pool-management authoritative=yes disabled=no interface=vlan10-management lease-time=1w name=dhcp-management
+add address-pool=pool-management authoritative=yes disabled=no interface=vlan10-management lease-time=30d name=dhcp-management
 add address-pool=pool-education authoritative=yes disabled=no interface=vlan20-education lease-time=1d name=dhcp-education
 add address-pool=pool-ctf authoritative=yes disabled=no interface=vlan30-ctf lease-time=8h name=dhcp-ctf
 add address-pool=pool-av authoritative=yes disabled=no interface=vlan50-av lease-time=1w name=dhcp-av
