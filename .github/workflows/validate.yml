@@ -1,0 +1,32 @@
+name: Validate repository
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+  push:
+    branches:
+      - develop
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  whitespace:
+    name: Validate documentation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      
+      - name: Check local Markdown links
+        run: python3 .github/scripts/check_local_links.py
+      
+      - name: Validate SVG files
+        run: python3 .github/scripts/check_svg.py
+
+      - name: Check MikroTik configurations
+        run: python3 .github/scripts/check_mikrotik.py
