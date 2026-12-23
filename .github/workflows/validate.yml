@@ -15,16 +15,16 @@ permissions:
 
 jobs:
   validate:
-    name: Validate documentation
+    name: Validate repository
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-      
+
       - name: Check local Markdown links
         run: python3 .github/scripts/check_local_links.py
-      
+
       - name: Validate SVG files
         run: python3 .github/scripts/check_svg.py
 
