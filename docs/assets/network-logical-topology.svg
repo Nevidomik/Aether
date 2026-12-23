@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Логічна топологія мережі 151-CyberLab</title>
+<desc id="diagram-desc">Університетське комутаційне обладнання через ether1 WAN DHCP підключено до MikroTik CRS328 151-CyberLab. Proxmox VE: Management NIC через ether4 access VLAN 10; Trunk NIC через ether2 tagged VLAN 20, 30, 40. П'ять сегментів 192.168.10.0/24, 192.168.20.0/24, 192.168.30.0/24, 192.168.40.0/24, 192.168.50.0/24. Політика доступу і перемикання ether9–ether20 наведені на схемі. TP-Link WR841N v11 є від’єднаним резервним каналом.</desc>
+<defs>
+ <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#667482"/></marker>
+ <marker id="red-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#C63D4A"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="white"/>
+<g id="heading">
+<text x="64" y="54" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="36" font-weight="700" fill="#202833">Логічна топологія мережі 151-CyberLab</text>
+</g><g id="physical-topology">
+<rect x="64" y="114" width="474" height="189" rx="8" fill="white" stroke="#9AA5AE" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="86" y="149" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" fill="#52606D">TP-Link WR841N v11</text>
+<text x="86" y="185" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" fill="#52606D">Від’єднаний резервний канал</text>
+<text x="86" y="212" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" fill="#52606D">через університетський Wi-Fi</text>
+<line x1="86" y1="231" x2="516" y2="231" stroke="#CFD5DA" stroke-width="1.3" stroke-linecap="round"/>
+<text x="86" y="265" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="400" fill="#52606D">Не входить до поточної топології</text>
+<rect x="686" y="86" width="548" height="64" rx="7" fill="white" stroke="#BCC5CD" stroke-width="2"/>
+<text x="960" y="125" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="600" fill="#202833">Комутаційне обладнання університету</text>
+<line x1="960" y1="150" x2="960" y2="213" stroke="#667482" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="977" y="187" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="600" fill="#52606D">ether1 — WAN, DHCP</text>
+<rect x="765" y="215" width="390" height="105" rx="7" fill="white" stroke="#394651" stroke-width="2.6"/>
+<text x="960" y="256" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="31" font-weight="700" fill="#202833">MikroTik CRS328</text>
+<text x="960" y="291" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="500" fill="#52606D">151-CyberLab</text>
+<rect x="1502" y="188" width="354" height="143" rx="7" fill="white" stroke="#BCC5CD" stroke-width="2"/>
+<text x="1679" y="218" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" font-weight="700" fill="#202833">Proxmox VE</text>
+<line x1="1517" y1="230" x2="1841" y2="230" stroke="#D6DCE1" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1517" y1="277" x2="1841" y2="277" stroke="#D6DCE1" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1520" y="260" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="600" fill="#202833">Management NIC</text>
+<text x="1520" y="310" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="600" fill="#202833">Trunk NIC</text>
+<line x1="1155" y1="253" x2="1497" y2="253" stroke="#667482" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="1155" y1="302" x2="1497" y2="302" stroke="#667482" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1328.5" y="244" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.5" font-weight="600" fill="#52606D">ether4 · Access VLAN 10</text>
+<text x="1328.5" y="292" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="17.3" font-weight="600" fill="#52606D">ether2 · Tagged VLAN 20, 30, 40</text>
+<line x1="960" y1="320" x2="960" y2="351" stroke="#667482" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="234" y1="351" x2="1686" y2="351" stroke="#667482" stroke-width="2.5" stroke-linecap="round"/>
+</g><g id="vlan-segments">
+<line x1="234" y1="351" x2="234" y2="383" stroke="#218457" stroke-width="2.8" stroke-linecap="round"/>
+<rect x="64" y="383" width="340" height="164" rx="7" fill="#F0FAF4" stroke="#218457" stroke-width="2.2"/>
+<text x="82" y="417" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.5" font-weight="700" fill="#218457">VLAN 10 — Management</text>
+<text x="82" y="449" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="500" fill="#202833">192.168.10.0/24</text>
+<line x1="82" y1="464" x2="386" y2="464" stroke="#218457" stroke-width="1.2" stroke-linecap="round"/>
+<text x="82" y="494" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.2" font-weight="400" fill="#202833">MikroTik, Proxmox,</text>
+<text x="82" y="520" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.2" font-weight="400" fill="#202833">робочі місця викладачів</text>
+<line x1="597" y1="351" x2="597" y2="383" stroke="#246CBC" stroke-width="2.8" stroke-linecap="round"/>
+<rect x="427" y="383" width="340" height="164" rx="7" fill="#F0F6FD" stroke="#246CBC" stroke-width="2.2"/>
+<text x="445" y="417" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.5" font-weight="700" fill="#246CBC">VLAN 20 — Education</text>
+<text x="445" y="449" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="500" fill="#202833">192.168.20.0/24</text>
+<line x1="445" y1="464" x2="749" y2="464" stroke="#246CBC" stroke-width="1.2" stroke-linecap="round"/>
+<text x="445" y="494" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.2" font-weight="400" fill="#202833">Навчальні робочі місця</text>
+<line x1="960" y1="351" x2="960" y2="383" stroke="#C53C4B" stroke-width="2.8" stroke-linecap="round"/>
+<rect x="790" y="383" width="340" height="164" rx="7" fill="#FDF1F2" stroke="#C53C4B" stroke-width="2.2"/>
+<text x="808" y="417" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.5" font-weight="700" fill="#C53C4B">VLAN 30 — CTF</text>
+<text x="808" y="449" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="500" fill="#202833">192.168.30.0/24</text>
+<line x1="808" y1="464" x2="1112" y2="464" stroke="#C53C4B" stroke-width="1.2" stroke-linecap="round"/>
+<text x="808" y="494" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.2" font-weight="400" fill="#202833">Ізольовані CTF-робочі місця</text>
+<text x="808" y="520" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.2" font-weight="400" fill="#202833">та CTF-сервіси</text>
+<line x1="1323" y1="351" x2="1323" y2="383" stroke="#8951B8" stroke-width="2.8" stroke-linecap="round"/>
+<rect x="1153" y="383" width="340" height="164" rx="7" fill="#F8F2FC" stroke="#8951B8" stroke-width="2.2"/>
+<text x="1171" y="417" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.5" font-weight="700" fill="#8951B8">VLAN 40 — DMZ</text>
+<text x="1171" y="449" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="500" fill="#202833">192.168.40.0/24</text>
+<line x1="1171" y1="464" x2="1475" y2="464" stroke="#8951B8" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1171" y="494" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.2" font-weight="400" fill="#202833">dashboard, reverse proxy</text>
+<text x="1171" y="520" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.2" font-weight="400" fill="#202833">та опубліковані сервіси</text>
+<line x1="1686" y1="351" x2="1686" y2="383" stroke="#D3A521" stroke-width="2.8" stroke-linecap="round"/>
+<rect x="1516" y="383" width="340" height="164" rx="7" fill="#FFFAE7" stroke="#D3A521" stroke-width="2.2"/>
+<text x="1534" y="417" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.5" font-weight="700" fill="#816100">VLAN 50 — AV/IoT</text>
+<text x="1534" y="449" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="500" fill="#202833">192.168.50.0/24</text>
+<line x1="1534" y1="464" x2="1838" y2="464" stroke="#D3A521" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1534" y="494" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.2" font-weight="400" fill="#202833">Два телевізори</text>
+</g><g id="access-policy">
+<line x1="64" y1="574" x2="1856" y2="574" stroke="#CFD6DC" stroke-width="2" stroke-linecap="round"/>
+<text x="64" y="609" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="29" font-weight="700" fill="#202833">Політика доступу</text>
+<text x="64" y="643" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="700" fill="#202833">Дозволені напрямки</text>
+<text x="1263" y="643" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="700" fill="#202833">Заборонені напрямки</text>
+<line x1="1237" y1="631" x2="1237" y2="913" stroke="#D6DCE1" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="64" y="657" width="229" height="39" rx="5" fill="#F0FAF4" stroke="#218457" stroke-width="1.8"/>
+<text x="178.5" y="683" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="600" fill="#202833">Management</text>
+<line x1="298" y1="676.5" x2="431" y2="676.5" stroke="#667482" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="452" y="683" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="500" fill="#202833">Усі внутрішні VLAN та зовнішня мережа</text>
+<rect x="64" y="707" width="229" height="39" rx="5" fill="#F0F6FD" stroke="#246CBC" stroke-width="1.8"/>
+<text x="178.5" y="733" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="600" fill="#202833">Education</text>
+<line x1="298" y1="726.5" x2="431" y2="726.5" stroke="#667482" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="452" y="733" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="500" fill="#202833">Зовнішня мережа</text>
+<rect x="64" y="757" width="229" height="39" rx="5" fill="#FDF1F2" stroke="#C53C4B" stroke-width="1.8"/>
+<text x="178.5" y="783" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="600" fill="#202833">CTF</text>
+<line x1="298" y1="776.5" x2="431" y2="776.5" stroke="#667482" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="452" y="783" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="500" fill="#202833">Зовнішня мережа</text>
+<rect x="64" y="807" width="229" height="39" rx="5" fill="#F8F2FC" stroke="#8951B8" stroke-width="1.8"/>
+<text x="178.5" y="833" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="600" fill="#202833">DMZ</text>
+<line x1="298" y1="826.5" x2="431" y2="826.5" stroke="#667482" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="452" y="833" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="500" fill="#202833">Зовнішня мережа · лише HTTP, HTTPS, NTP</text>
+<rect x="64" y="857" width="229" height="39" rx="5" fill="#FFFAE7" stroke="#D3A521" stroke-width="1.8"/>
+<text x="178.5" y="883" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="600" fill="#202833">AV/IoT</text>
+<line x1="298" y1="876.5" x2="431" y2="876.5" stroke="#667482" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="452" y="883" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="500" fill="#202833">dashboard у DMZ · лише HTTPS</text>
+<rect x="1263" y="657" width="197" height="39" rx="5" fill="#F0F6FD" stroke="#246CBC" stroke-width="1.8"/>
+<text x="1361.5" y="683" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="600" fill="#202833">Education</text>
+<rect x="1669" y="657" width="187" height="39" rx="5" fill="#FDF1F2" stroke="#C53C4B" stroke-width="1.8"/>
+<text x="1762.5" y="683" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="600" fill="#202833">CTF</text>
+<line x1="1466" y1="676.5" x2="1663" y2="676.5" stroke="#C63D4A" stroke-width="2.8" stroke-linecap="round" marker-end="url(#red-arrow)" marker-start="url(#red-arrow)"/>
+<circle cx="1564.5" cy="676.5" r="15.2" fill="white"/>
+<line x1="1555.5" y1="667.5" x2="1573.5" y2="685.5" stroke="#C63D4A" stroke-width="4.3" stroke-linecap="round"/>
+<line x1="1555.5" y1="685.5" x2="1573.5" y2="667.5" stroke="#C63D4A" stroke-width="4.3" stroke-linecap="round"/>
+<text x="1560" y="727" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="600" fill="#C63D4A">Заборонено в обох напрямках</text>
+<rect x="1263" y="773" width="235" height="39" rx="5" fill="white" stroke="#BCC5CD" stroke-width="1.8"/>
+<text x="1380.5" y="799" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="600" fill="#202833">Зовнішня мережа</text>
+<rect x="1647" y="773" width="209" height="39" rx="5" fill="white" stroke="#BCC5CD" stroke-width="1.8"/>
+<text x="1751.5" y="799" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="600" fill="#202833">151-CyberLab</text>
+<line x1="1504" y1="792.5" x2="1641" y2="792.5" stroke="#C63D4A" stroke-width="2.8" stroke-linecap="round" marker-end="url(#red-arrow)"/>
+<circle cx="1571.5" cy="792.5" r="15.2" fill="white"/>
+<line x1="1562.5" y1="783.5" x2="1580.5" y2="801.5" stroke="#C63D4A" stroke-width="4.3" stroke-linecap="round"/>
+<line x1="1562.5" y1="801.5" x2="1580.5" y2="783.5" stroke="#C63D4A" stroke-width="4.3" stroke-linecap="round"/>
+<text x="1560" y="843" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="600" fill="#C63D4A">Усі нові вхідні з’єднання</text>
+<text x="1560" y="868" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="600" fill="#C63D4A">із зовнішньої мережі заборонено</text>
+</g><g id="switchable-ports-and-legend">
+<line x1="64" y1="928" x2="1856" y2="928" stroke="#CFD6DC" stroke-width="2" stroke-linecap="round"/>
+<text x="64" y="964" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#202833">Перемикні порти</text>
+<text x="64" y="996" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="600" fill="#202833">ether9–ether20 — Education / CTF</text>
+<text x="64" y="1028" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="400" fill="#52606D">Стандартний режим — Education</text>
+<text x="64" y="1057" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="400" fill="#52606D">Скрипти:</text>
+<text x="177" y="1057" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="20" font-weight="500" fill="#202833">mode-education  /  mode-ctf</text>
+<line x1="1237" y1="950" x2="1237" y2="1057" stroke="#D6DCE1" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1263" y="964" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#202833">Легенда VLAN</text>
+<rect x="1263" y="984" width="21" height="21" rx="2" fill="#218457" stroke="#218457" stroke-width="1"/>
+<text x="1293" y="1001" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.2" font-weight="500" fill="#202833">10 · Management</text>
+<rect x="1486" y="984" width="21" height="21" rx="2" fill="#246CBC" stroke="#246CBC" stroke-width="1"/>
+<text x="1516" y="1001" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.2" font-weight="500" fill="#202833">20 · Education</text>
+<rect x="1702" y="984" width="21" height="21" rx="2" fill="#C53C4B" stroke="#C53C4B" stroke-width="1"/>
+<text x="1732" y="1001" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.2" font-weight="500" fill="#202833">30 · CTF</text>
+<rect x="1263" y="1024" width="21" height="21" rx="2" fill="#8951B8" stroke="#8951B8" stroke-width="1"/>
+<text x="1293" y="1041" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.2" font-weight="500" fill="#202833">40 · DMZ</text>
+<rect x="1486" y="1024" width="21" height="21" rx="2" fill="#D3A521" stroke="#D3A521" stroke-width="1"/>
+<text x="1516" y="1041" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.2" font-weight="500" fill="#202833">50 · AV/IoT</text>
+</g></svg>
