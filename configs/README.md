@@ -13,7 +13,9 @@
 
 ## Proxmox VE
 
-- [interfaces.example](proxmox/interfaces.example) — конфігурація фізичних інтерфейсів і мостів вузла.
-- [resolv.conf.example](proxmox/resolv.conf.example) — параметри DNS вузла.
+| Файл | Призначення |
+| --- | --- |
+| [`proxmox/interfaces.example`](proxmox/interfaces.example) | Конфігурація фізичних інтерфейсів і мостів вузла |
+| [`proxmox/resolv.conf.example`](proxmox/resolv.conf.example) | Параметри DNS вузла |
 
 Порядок відновлення описано в [документації сервера](../docs/proxmox-server.md#мережева-конфігурація-proxmox).
