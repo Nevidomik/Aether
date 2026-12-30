@@ -1,4 +1,4 @@
-# Документація Astra
+# Документація Aether
 
 Цей каталог містить документацію архітектури, конфігурації, експлуатації та відновлення університетського кіберполігону.
 
@@ -18,6 +18,7 @@
   `feature/*`, `release/*` і `hotfix/*`, а також правила їх використання.
 - [Базова конфігурація MikroTik CRS328](mikrotik-baseline.md) — VLAN,
   адресація, DHCP, firewall, режими Education/CTF і відновлення пристрою.
+- [Сервер Proxmox VE](proxmox-server.md) — попередня комплектація HP ProLiant DL160 Gen8.
 - [Частковий імпорт конфігурації MikroTik](troubleshooting/mikrotik-partial-baseline-import.md) —
   діагностика та усунення перерваного імпорту baseline.
 

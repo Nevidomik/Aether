@@ -10,3 +10,10 @@
 | [`mikrotik/crs328-backup-2026-09-11.rsc`](mikrotik/crs328-backup-2026-09-11.rsc) | export конфігурації до впровадження VLAN |
 
 Порядок застосування та перевірки описано в [документації MikroTik](../docs/mikrotik-baseline.md).
+
+## Proxmox VE
+
+- [interfaces.example](proxmox/interfaces.example) — конфігурація фізичних інтерфейсів і мостів вузла.
+- [resolv.conf.example](proxmox/resolv.conf.example) — параметри DNS вузла.
+
+Порядок відновлення описано в [документації сервера](../docs/proxmox-server.md#мережева-конфігурація-proxmox).

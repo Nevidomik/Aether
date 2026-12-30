@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="diagram-title diagram-desc">
 <title id="diagram-title">Логічна топологія мережі 151-CyberLab</title>
-<desc id="diagram-desc">Університетське комутаційне обладнання через ether1 WAN DHCP підключено до MikroTik CRS328 151-CyberLab. Proxmox VE: Management NIC через ether4 access VLAN 10; Trunk NIC через ether2 tagged VLAN 20, 30, 40. П'ять сегментів 192.168.10.0/24, 192.168.20.0/24, 192.168.30.0/24, 192.168.40.0/24, 192.168.50.0/24. Політика доступу і перемикання ether9–ether20 наведені на схемі. TP-Link WR841N v11 є від’єднаним резервним каналом.</desc>
+<desc id="diagram-desc">Університетське комутаційне обладнання через ether1 WAN DHCP підключено до MikroTik CRS328 із hostname 151-CyberLab. Proxmox VE: Management NIC через ether4 access VLAN 10; Trunk NIC через ether2 tagged VLAN 20, 30, 40. П'ять сегментів 192.168.10.0/24, 192.168.20.0/24, 192.168.30.0/24, 192.168.40.0/24, 192.168.50.0/24. Політика доступу і перемикання ether9–ether20 наведені на схемі. TP-Link WR841N v11 є від’єднаним резервним каналом.</desc>
 <defs>
  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#667482"/></marker>
  <marker id="red-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#C63D4A"/></marker>
